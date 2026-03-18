@@ -43,14 +43,15 @@ headers.forEach((header, index) =>{
 const themeToggle = document.getElementById("themeToggle");
 themeToggle.addEventListener("click", () =>{
 	document.body.classList.toggle("dark");
-
-	localStorage.setItem(
-		"theme",
-		document.body.classList.contains("dark") ? "dark" : "light"
-		);
 });
 
-//✅ Load saved theme
-if(localStorage.getItem("theme") === "dark"){
-	document.body.classList.add("dark");
-};
+
+ // Accordion Search / Filter
+const searchInput = document.getElementById("accordionSearch");
+searchInput.addEventListener("input", () =>{
+	const query = searchInput.value.toLowerCase();
+	headers.forEach(header => {
+		const text = header.textContent.toLowerCase();
+		header.parentElement.style.display = text.includes(query) ? "block" : "none";
+	});
+});
