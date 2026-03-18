@@ -3,59 +3,80 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Accordion Menu</title>
+  <title>Professional Accordion Menu</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+tailwind.config = { darkMode: 'class' }
+</script>
 </head>
-<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+<body class="bg-gray-100 dark:bg-gray-900 transition-colors duration-500 flex items-center justify-center min-h-screen">
 
-<div class="w-full max-w-md bg-white rounded-xl shadow-lg p-5">
-  <h2 class="text-2xl font-bold mb-4 text-center">Accordion Menu</h2>
-
-   <!-- Accordion Item 1 -->
-   <div class="accordion-item border-b border-gray-200">
-     <button class="accordion-header w-full text-left py-4 font-medium flex justify-between items-center">
-       <span>Section 1</span>
-       <svg class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-       </svg>
-     </button>
-     <div class="accordion-body max-h-0 overflow-hidden transition-all duration-300">
-        <p class="py-2 text-gray-600">
-          This is the content of section 1. You can add any HTML content here.
-        </p>
-     </div>
-
-      <!-- Accordion Item 2 -->
-    <div class="accordion-item border-b border-gray-200">
-      <button class="accordion-header w-full text-left py-4 font-medium flex justify-between items-center">
-        <span>Section 2</span>
-        <svg class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
-      <div class="accordion-body max-h-0 overflow-hidden transition-all duration-300">
-        <p class="py-2 text-gray-600">
-          This is the content of section 2. You can put text, images, or links here.
-        </p>
-      </div>
+  <div class="w-full max-w-lg bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Accordion Menu</h1>
+      <button id="themeToggle" class="px-3 py-1 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200">Toggle Dark</button>
     </div>
 
-    <!-- Accordion Item 3 -->
-    <div class="accordion-item border-b border-gray-200">
-      <button class="accordion-header w-full text-left py-4 font-medium flex justify-between items-center">
-        <span>Section 3</span>
-        <svg class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
-      <div class="accordion-body max-h-0 overflow-hidden transition-all duration-300">
-        <p class="py-2 text-gray-600">
-          This is the content of section 3. Customize it as you like.
-        </p>
+    <!-- Accordion Wrapper -->
+    <div id="accordion">
+
+      <!-- Accordion Item 1 -->
+      <div class="accordion-item border-b border-gray-200 dark:border-gray-700">
+        <button class="accordion-header w-full text-left py-4 font-medium flex justify-between items-center text-gray-900 dark:text-white">
+          <span>Section 1</span>
+          <svg class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="accordion-body max-h-0 overflow-hidden transition-all duration-500">
+          <p class="py-2 text-gray-700 dark:text-gray-300">
+            This is the content of section 1. You can add text, images, links, or even nested accordions.
+          </p>
+        </div>
       </div>
-      
-   </div>
-</div>
+
+      <!-- Accordion Item 2 -->
+      <div class="accordion-item border-b border-gray-200 dark:border-gray-700">
+        <button class="accordion-header w-full text-left py-4 font-medium flex justify-between items-center text-gray-900 dark:text-white">
+          <span>Section 2</span>
+          <svg class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="accordion-body max-h-0 overflow-hidden transition-all duration-500">
+          <p class="py-2 text-gray-700 dark:text-gray-300">
+            This is section 2 content. You can include HTML elements or even another accordion inside here.
+          </p>
+        </div>
+      </div>
+
+      <!-- Accordion Item 3 (Nested Example) -->
+      <div class="accordion-item border-b border-gray-200 dark:border-gray-700">
+        <button class="accordion-header w-full text-left py-4 font-medium flex justify-between items-center text-gray-900 dark:text-white">
+          <span>Section 3 (Nested)</span>
+          <svg class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="accordion-body max-h-0 overflow-hidden transition-all duration-500">
+          <p class="py-2 text-gray-700 dark:text-gray-300">Parent section content.</p>
+          <!-- Nested Accordion -->
+          <div class="mt-2 ml-4 border-l border-gray-300 dark:border-gray-600 pl-3">
+            <button class="accordion-header w-full text-left py-2 font-medium flex justify-between items-center text-gray-900 dark:text-white">
+              <span>Nested Section A</span>
+              <svg class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="accordion-body max-h-0 overflow-hidden transition-all duration-500">
+              <p class="py-1 text-gray-700 dark:text-gray-300">Nested content here!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
 
 
 <script src="script.js"></script>
